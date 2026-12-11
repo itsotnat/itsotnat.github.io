@@ -158,6 +158,8 @@
   .lang{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
   .lang button{border:0;background:none;font:700 12.5px/1 "Plus Jakarta Sans",system-ui,sans-serif;padding:7px 10px;border-radius:999px;cursor:pointer;color:var(--ink-3);letter-spacing:.04em}
   .lang button.on{background:var(--ink);color:var(--paper)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:12px;font-size:14.5px;font-weight:600;box-shadow:0 12px 30px -12px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
   @media (max-width:360px){.hide-sm{display:none}}
 </style>
 </head>
@@ -200,7 +202,7 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow"><span class="dot"></span><span data-en="Surabaya, Indonesia · open to opportunities">Surabaya, Indonesia · terbuka untuk peluang kerja</span></span>
+        <span class="eyebrow"><span class="dot"></span><span data-en="Surabaya, Indonesia · IT Support in LIS">Surabaya, Indonesia · IT Support bidang LIS</span></span>
         <h1>Hartanto</h1>
         <div class="role" data-en="IT Support · LIS Integration &amp; System Development">IT Support · Integrasi LIS &amp; Pengembangan Sistem</div>
         <p class="lead" data-en="An IT professional with <b>3+ years in IT</b>, used to <b>turning operational problems into systems that run every day</b>. Currently supporting laboratory information systems (LIS): lab instrument integration, server installation and local lab networking at hospitals and clinics.">IT professional dengan pengalaman <b>lebih dari 3 tahun di bidang IT</b>, terbiasa <b>mengubah masalah operasional jadi sistem yang jalan setiap hari</b>. Saat ini menangani sistem informasi laboratorium (LIS): integrasi alat lab, instalasi server, dan jaringan lokal laboratorium di rumah sakit dan klinik.</p>
@@ -350,8 +352,8 @@
 <section class="final" id="kontak">
   <div class="wrap reveal">
     <div class="kicker" data-en="Contact">Kontak</div>
-    <h2 data-en="Open to new opportunities">Terbuka untuk peluang baru</h2>
-    <p data-en="Interested in Healthcare IT, IT Support or System Integration roles. Feel free to reach me by email or LinkedIn.">Tertarik dengan posisi di bidang Healthcare IT, IT Support, atau System Integration. Silakan hubungi saya lewat email atau LinkedIn.</p>
+    <h2 data-en="Let's connect">Mari terhubung</h2>
+    <p data-en="Feel free to reach me by email or LinkedIn for a discussion or collaboration.">Silakan hubungi saya lewat email atau LinkedIn untuk diskusi atau kolaborasi.</p>
     <div class="cta">
       <a class="btn btn-navy" data-email href="#kontak">Email</a>
       <a class="btn btn-ghost" data-linkedin target="_blank" rel="noopener">LinkedIn</a>
@@ -375,6 +377,20 @@
   function each(sel, fn){ document.querySelectorAll(sel).forEach(fn); }
   function set(sel, url){ each(sel, function(a){ if (url) a.href = url; else a.classList.add("hide"); }); }
   set("[data-email]", C.email ? "mailto:" + C.email : "");
+  /* Banyak laptop tidak punya aplikasi email default, jadi mailto: diam saja.
+     Saat tombol Email diklik, alamatnya juga disalin dan muncul notifikasi. */
+  var toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role","status"); document.body.appendChild(toast);
+  var tt;
+  function showToast(msg){ toast.textContent = msg; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove("on"); }, 4000); }
+  function copyText(t){
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function(ok, no){ try { var x = document.createElement("textarea"); x.value = t; x.style.position = "fixed"; x.style.opacity = "0"; document.body.appendChild(x); x.select(); var r = document.execCommand("copy"); document.body.removeChild(x); r ? ok() : no(); } catch(e){ no(e); } });
+  }
+  each("[data-email]", function(a){ a.addEventListener("click", function(){
+    if (!C.email) return;
+    var en = document.documentElement.lang === "en";
+    copyText(C.email).then(function(){ showToast((en ? "Email copied: " : "Email disalin: ") + C.email); }, function(){ showToast((en ? "Email: " : "Email: ") + C.email); });
+  }); });
   set("[data-linkedin]", C.linkedin ? "https://www.linkedin.com/in/" + C.linkedin : "");
   set("[data-github]", C.github ? "https://github.com/" + C.github : "");
   var wa = (C.whatsapp || "").replace(/\D/g, "");
