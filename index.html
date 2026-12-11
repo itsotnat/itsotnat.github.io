@@ -376,7 +376,11 @@
   var C = window.PROFIL || {};
   function each(sel, fn){ document.querySelectorAll(sel).forEach(fn); }
   function set(sel, url){ each(sel, function(a){ if (url) a.href = url; else a.classList.add("hide"); }); }
-  set("[data-email]", C.email ? "mailto:" + C.email : "");
+  /* Laptop/PC: buka Gmail web (tab baru). HP: mailto: membuka aplikasi email. */
+  var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (window.matchMedia && matchMedia("(pointer:coarse)").matches);
+  var mailHref = C.email ? (isMobile ? "mailto:" + C.email : "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(C.email)) : "";
+  set("[data-email]", mailHref);
+  if (C.email && !isMobile) each("[data-email]", function(a){ a.target = "_blank"; a.rel = "noopener"; });
   /* Banyak laptop tidak punya aplikasi email default, jadi mailto: diam saja.
      Saat tombol Email diklik, alamatnya juga disalin dan muncul notifikasi. */
   var toast = document.createElement("div"); toast.className = "toast"; toast.setAttribute("role","status"); document.body.appendChild(toast);
