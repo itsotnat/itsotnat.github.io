@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hartanto · Terobosan Solusi untuk Masalah Bisnis Anda</title>
-<meta name="description" content="Hartanto, Surabaya. Terobosan solusi digital untuk masalah bisnis Anda: nota dan invoice, titip jual, ongkir kurir, otomasi WhatsApp, sampai IoT. Breakthrough solutions for your business problems.">
+<meta name="description" content="Hartanto, Surabaya. Terobosan solusi digital untuk masalah bisnis Anda: nota dan invoice, titip jual, HPP klinik, otomasi WhatsApp, sampai IoT. Breakthrough solutions for your business problems.">
 <meta property="og:title" content="Hartanto · Terobosan solusi untuk masalah bisnis Anda">
 <meta property="og:description" content="Ada masalah di bisnis Anda? Saya pelajari masalahnya, lalu buatkan solusi yang benar-benar dipakai.">
 <meta property="og:image" content="https://itsotnat.github.io/solusi/img/og.jpg">
@@ -115,6 +115,23 @@
   .pair .phone{width:44%;max-width:230px}
   .pair .phone:last-child{margin-top:34px}
   @media (max-width:860px){.gallery{order:-1;padding:24px 18px}}
+  .gallery{flex-direction:column;gap:22px}
+  .gallery .duo,.gallery .pair{cursor:zoom-in}
+  .thumbs{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+  .thumbs button{padding:0;border:1px solid rgba(0,0,0,.1);border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:0 8px 18px -12px rgba(26,29,27,.5);transition:transform .15s}
+  .thumbs button:hover{transform:translateY(-2px)}
+  .thumbs .t-desk{width:30%;max-width:150px;aspect-ratio:16/10}
+  .thumbs .t-hp{width:16%;max-width:74px;aspect-ratio:9/19}
+  .thumbs img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .thumbs-note{position:relative;font-size:12px;color:var(--muted,#6B6F6A);margin:-12px 0 0;text-align:center}
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(18,20,19,.88);display:none;align-items:center;justify-content:center;padding:56px 64px}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);background:#fff}
+  .lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;line-height:44px;cursor:pointer}
+  .lb button:hover{background:rgba(255,255,255,.26)}
+  .lb .x{top:14px;right:14px}.lb .pv{left:12px;top:50%;margin-top:-22px}.lb .nx{right:12px;top:50%;margin-top:-22px}
+  .lb .cnt{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#fff;font-size:13px;opacity:.8}
+  @media (max-width:600px){.lb{padding:56px 12px}.lb .pv,.lb .nx{top:auto;bottom:10px;margin:0}}
 
   /* other projects */
   .grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -202,7 +219,6 @@
     linkedin: "hartanto75",
     links: {
       notacuci: "https://notacuci.lapakus.com",
-      jemputantar: "",               // link demo JemputAntar
       umkmtitip: "https://umkm-titip.web.id",
       praktikdokter: "https://praktikdokter.lapakus.com"
     },
@@ -234,7 +250,7 @@
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span><span data-en="Surabaya · working with clients anywhere">Surabaya · terima proyek dari mana saja</span></span>
     <h1 data-en="Got a problem in your business? I build the <em>breakthrough</em>.">Ada masalah di bisnis Anda? Saya buatkan <em>terobosannya</em>.</h1>
-    <p class="lead" data-en="I'm Hartanto. I don't just build apps: I study the problem first, then build a solution people actually use every day. From laundry invoices, consignment sales and courier fees to IoT monitoring.">Saya Hartanto. Saya tidak sekadar membuat aplikasi: saya pelajari dulu masalahnya, lalu membangun solusi yang benar-benar dipakai setiap hari. Mulai dari nota laundry, titip jual, ongkir kurir, sampai monitoring IoT.</p>
+    <p class="lead" data-en="I'm Hartanto. I don't just build apps: I study the problem first, then build a solution people actually use every day. From laundry invoices, consignment sales and clinic costing to IoT monitoring.">Saya Hartanto. Saya tidak sekadar membuat aplikasi: saya pelajari dulu masalahnya, lalu membangun solusi yang benar-benar dipakai setiap hari. Mulai dari nota laundry, titip jual, HPP klinik, sampai monitoring IoT.</p>
     <div class="cta">
       <a class="btn btn-green" data-wa href="#kontak">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
@@ -292,6 +308,12 @@
             <div class="desk"><img src="img/notacuci-desktop.webp" alt="NotaCuci" loading="lazy" width="1200" height="750"></div>
             <div class="phone"><img src="img/notacuci-hp.webp" alt="NotaCuci" loading="lazy" width="420" height="840"></div>
           </div>
+          <div class="thumbs">
+            <button type="button" class="t-desk" aria-label="Transaksi harian"><img src="img/notacuci-harian.webp" alt="NotaCuci: Transaksi harian" loading="lazy" width="1200" height="750"></button>
+            <button type="button" class="t-desk" aria-label="Invoice"><img src="img/notacuci-invoice.webp" alt="NotaCuci: Invoice" loading="lazy" width="1200" height="750"></button>
+            <button type="button" class="t-desk" aria-label="Rekap bulanan"><img src="img/notacuci-rekap.webp" alt="NotaCuci: Rekap bulanan" loading="lazy" width="1200" height="750"></button>
+          </div>
+          <p class="thumbs-note" data-en="Tap an image to enlarge">Klik gambar untuk memperbesar</p>
         </div>
       </article>
 
@@ -358,41 +380,15 @@
             <div class="phone"><img src="img/umkmtitip-beranda.webp" alt="UMKM Titip" loading="lazy" width="420" height="952"></div>
             <div class="phone"><img src="img/umkmtitip-laporan.webp" alt="UMKM Titip" loading="lazy" width="420" height="945"></div>
           </div>
+          <div class="thumbs">
+            <button type="button" class="t-hp" aria-label="Input titip, tetap jalan saat offline"><img src="img/umkmtitip-input.webp" alt="UMKM Titip: Input titip, tetap jalan saat offline" loading="lazy" width="420" height="894"></button>
+            <button type="button" class="t-hp" aria-label="Master produk"><img src="img/umkmtitip-master.webp" alt="UMKM Titip: Master produk" loading="lazy" width="420" height="892"></button>
+            <button type="button" class="t-hp" aria-label="Tambah outlet"><img src="img/umkmtitip-outlet.webp" alt="UMKM Titip: Tambah outlet" loading="lazy" width="420" height="892"></button>
+          </div>
+          <p class="thumbs-note" data-en="Tap an image to enlarge">Klik gambar untuk memperbesar</p>
         </div>
       </article>
 
-      <!-- JemputAntar -->
-      <article class="proj reveal">
-        <div class="body">
-          <div class="proj-top">
-            <div class="icon" style="background:var(--blue-2);color:var(--blue)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>
-            </div>
-            <span class="badge b-demo" data-en="Live demo">Demo bisa dicoba</span>
-            <span class="cat">Pick up &amp; delivery · PWA</span>
-          </div>
-          <h3>JemputAntar</h3>
-          <p class="tag" data-en="Courier distance and fees calculated automatically, sent straight to Google Sheets.">Jarak dan ongkir kurir terhitung otomatis, langsung masuk ke Google Sheets.</p>
-          <div class="ps">
-            <div class="p"><small data-en="Problem">Masalah</small><span data-en="Couriers log orders in Sheets, then the owner checks each distance in Google Maps and works out the fee by hand.">Kurir mencatat order di Sheets, lalu owner cek jarak satu per satu di Google Maps dan menghitung ongkir sendiri.</span></div>
-            <div class="s"><small data-en="Solution">Solusi</small><span data-en="Couriers enter pickup and drop-off points. Road distance and the fee appear instantly.">Kurir isi titik jemput dan antar. Jarak lewat jalan dan ongkirnya keluar saat itu juga.</span></div>
-          </div>
-          <ul class="feat">
-            <li data-en="Points from an address, a Google Maps link, phone GPS, or a tap on the map">Titik dari alamat, link Google Maps, GPS HP, atau klik di peta</li>
-            <li data-en="Adjustable fee formula: base fare, per km, minimum, rounding">Rumus tarif bisa diatur: tarif dasar, per km, minimal, pembulatan</li>
-            <li data-en="History per courier, total distance and fees, CSV export">Riwayat per kurir, total jarak dan ongkir, ekspor CSV</li>
-            <li data-en="Installs on the home screen like a regular app">Bisa dipasang di layar utama HP seperti aplikasi biasa</li>
-          </ul>
-          <div class="chips"><span class="chip">PWA</span><span class="chip">OpenStreetMap</span><span class="chip">OSRM</span><span class="chip">Google Sheets</span><span class="chip">Apps Script</span></div>
-          <div class="links"><a class="btn btn-demo btn-sm" data-link="jemputantar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg><span data-en="Try demo">Coba demo</span></a></div>
-        </div>
-        <div class="gallery" style="--glow:#DCE6F6">
-          <div class="pair">
-            <div class="phone"><img src="img/jemputantar-order.webp" alt="JemputAntar" loading="lazy" width="420" height="840"></div>
-            <div class="phone"><img src="img/jemputantar-riwayat.webp" alt="JemputAntar" loading="lazy" width="420" height="840"></div>
-          </div>
-        </div>
-      </article>
 
     </div>
   </div>
@@ -487,9 +483,9 @@
         <p data-en="Data living in Excel, Google Sheets or chat becomes one system with automatic reports.">Data yang selama ini di Excel, Google Sheets, atau chat dijadikan satu sistem dengan laporan otomatis.</p>
       </div>
       <div class="reveal">
-        <div class="icon" style="background:var(--amber-2);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-        <h3 data-en="Couriers and fees hard to track">Kurir &amp; ongkir sulit dipantau</h3>
-        <p data-en="Fees calculated from distance, with recaps per courier.">Ongkir dihitung dari jarak, lengkap dengan rekap per kurir.</p>
+        <div class="icon" style="background:var(--amber-2);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+        <h3 data-en="Stock and costs out of sync">Stok &amp; modal tidak sinkron</h3>
+        <p data-en="Every sale cuts stock and updates costs, so margins show right away.">Setiap transaksi memotong stok dan menghitung modal, jadi laba langsung terlihat.</p>
       </div>
       <div class="reveal">
         <div class="icon" style="background:var(--clay-2);color:var(--clay)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
@@ -660,7 +656,30 @@
     else { var box = a.closest(".links"); (box || a).classList.add("hide"); }
   });
 
-  document.querySelectorAll(".gallery img").forEach(function(img){
+
+  /* lightbox galeri */
+  (function(){
+    var box = document.createElement("div"); box.className = "lb"; box.setAttribute("role","dialog"); box.setAttribute("aria-modal","true");
+    box.innerHTML = '<img alt=""><button type="button" class="x" aria-label="Tutup">&times;</button><button type="button" class="pv" aria-label="Sebelumnya">&#8249;</button><button type="button" class="nx" aria-label="Berikutnya">&#8250;</button><div class="cnt"></div>';
+    document.body.appendChild(box);
+    var big = box.querySelector("img"), cnt = box.querySelector(".cnt"), list = [], i = 0, last = null;
+    function show(){ big.src = list[i].src; big.alt = list[i].alt; cnt.textContent = (i + 1) + " / " + list.length;
+      box.querySelector(".pv").style.display = box.querySelector(".nx").style.display = list.length > 1 ? "" : "none"; }
+    function open(g, src){ list = Array.prototype.map.call(g.querySelectorAll("img"), function(im){ return { src: im.currentSrc || im.src, alt: im.alt }; });
+      i = Math.max(0, list.findIndex(function(x){ return x.src === src; })); last = document.activeElement;
+      show(); box.classList.add("on"); document.body.style.overflow = "hidden"; box.querySelector(".x").focus(); }
+    function close(){ box.classList.remove("on"); document.body.style.overflow = ""; if (last) last.focus(); }
+    function step(d){ i = (i + d + list.length) % list.length; show(); }
+    document.querySelectorAll(".gallery").forEach(function(g){
+      g.addEventListener("click", function(e){ var im = e.target.closest("img") || (e.target.closest(".thumbs button") || {}).querySelector && e.target.closest(".thumbs button").querySelector("img");
+        if (im) open(g, im.currentSrc || im.src); });
+    });
+    box.querySelector(".x").onclick = close; box.querySelector(".pv").onclick = function(){ step(-1); }; box.querySelector(".nx").onclick = function(){ step(1); };
+    box.addEventListener("click", function(e){ if (e.target === box) close(); });
+    document.addEventListener("keydown", function(e){ if (!box.classList.contains("on")) return;
+      if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); });
+  })();
+  document.querySelectorAll(".gallery .duo img, .gallery .pair img").forEach(function(img){
     img.addEventListener("error", function(){
       var g = img.closest(".gallery"); if (!g) return;
       g.classList.add("hide"); var c = g.closest(".proj"); if (c) c.classList.add("noimg");
